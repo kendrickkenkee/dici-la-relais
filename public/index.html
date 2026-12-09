@@ -29,6 +29,13 @@
       <button id="cacher" type="button" class="contour">Cacher le mot</button>
     </section>
 
+    <section id="jeu" class="jeu" hidden>
+      <p id="jeu-statut" class="tour" role="status" aria-live="polite"></p>
+      <p id="jeu-detail" class="note"></p>
+      <div id="plateau" class="plateau" role="grid" aria-label="Plateau de jeu"></div>
+      <details class="regles"><summary>Les règles</summary><ul id="regles-liste"></ul></details>
+    </section>
+
     <p id="tour" class="tour" role="status" aria-live="polite"></p>
 
     <div id="cadre" class="cadre">
@@ -45,7 +52,7 @@
 
     <div id="couleurs" class="couleurs" role="group" aria-label="Ma couleur"></div>
 
-    <div class="boutons">
+    <div id="boutons-dessin" class="boutons">
       <button id="effacer" type="button" class="contour">Effacer mon dernier trait</button>
       <button id="passer" type="button" class="plein">J’ai fini, à toi !</button>
     </div>

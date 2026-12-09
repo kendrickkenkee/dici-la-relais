@@ -36,3 +36,30 @@ button:disabled { opacity: 0.35; }
 .erreur { justify-content: center; text-align: center; gap: 12px; padding: 24px; }
 .erreur .titre { font-size: 20px; text-transform: none; letter-spacing: 0; color: var(--encre); }
 footer { padding: 10px 4px 12px; text-align: center; font-size: 12px; color: var(--doux); }
+
+/* Jeux de plateau : le même plateau que sur le téléphone du parent. */
+.jeu { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.jeu[hidden], #boutons-dessin[hidden], .cadre[hidden], .couleurs[hidden], .tour[hidden] { display: none; }
+.plateau { display: grid; width: min(100%, 440px, calc(100vh - 260px)); width: min(100%, 440px, calc(100dvh - 260px)); border-radius: 12px; overflow: hidden; border: 2px solid var(--ligne); background: var(--fond); }
+.plateau.memoire { gap: 4px; padding: 4px; border: 0; }
+.case { position: relative; aspect-ratio: 1; border: 0; border-radius: 0; padding: 0; margin: 0; min-width: 0; font-size: inherit; display: flex; align-items: center; justify-content: center; font-weight: 700; line-height: 1; cursor: pointer; color: var(--encre); -webkit-tap-highlight-color: transparent; }
+.case.clair { background: #FFFDFA; box-shadow: inset 0 0 0 0.5px var(--ligne); }
+.case.fonce { background: #8F7E71; }
+.case.trou { background: #2B6CB0; }
+.case.trou::before { content: ""; position: absolute; inset: 11%; border-radius: 50%; background: #FFFFFF; }
+.case.dos { background: var(--rouge); color: #FFFFFF; border-radius: 8px; }
+.case.face { background: #FFFFFF; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--ligne); }
+.case.gagnante, .case.trou.gagnante::before { background: #FBF0DA; }
+.case.choisie { box-shadow: inset 0 0 0 3px #B7791F; }
+.case.possible:not(.a-pion)::after { content: ""; width: 22%; height: 22%; border-radius: 50%; background: rgba(183, 121, 31, 0.55); }
+.case.trou.possible::after, .case.dos.possible::after { display: none; }
+.case.possible.a-pion .pion { box-shadow: 0 0 0 3px #B7791F; }
+.pion { position: relative; width: 72%; height: 72%; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; border: 2px solid rgba(0, 0, 0, 0.18); }
+.pion.a, .signe.a { background-color: transparent; }
+.pion.a { background: var(--rouge); } .pion.b { background: var(--vert); }
+.signe { position: relative; }
+.signe.a { color: var(--rouge); } .signe.b { color: var(--vert); }
+
+.regles { width: 100%; max-width: 440px; color: var(--doux, #6B5A4E); font-size: 15px; }
+.regles summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.regles ul { margin: 0; padding-left: 20px; line-height: 1.45; }
