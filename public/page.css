@@ -1,0 +1,38 @@
+:root { --fond: #FFF7F0; --carte: #FFFFFF; --encre: #2A1E17; --doux: #6E5F55; --ligne: #EFE2D6; --rouge: #C8372D; --rouge-clair: #FBE4DF; --vert: #2F7D5B; --vert-clair: #E2F2EA; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--fond); color: var(--encre); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.4; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom); overscroll-behavior: none; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 2px 6px; }
+p { margin: 0; }
+.marque { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 20px; }
+.presence { font-size: 14px; color: var(--doux); text-align: right; }
+.presence.la { color: var(--vert); font-weight: 700; }
+main { flex: 1; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+main[hidden], section[hidden], p[hidden] { display: none; }
+.activite { width: 100%; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.titre { font-size: 14px; font-weight: 700; color: var(--doux); text-transform: uppercase; letter-spacing: 0.04em; }
+.consigne { font-size: 19px; font-weight: 700; line-height: 1.25; }
+.note { font-size: 14px; color: var(--doux); }
+.tour { width: 100%; text-align: center; font-weight: 700; padding: 8px 12px; border-radius: 999px; background: var(--ligne); color: var(--doux); }
+.tour.moi { background: var(--vert-clair); color: var(--vert); }
+/* La feuille prend la place qui reste : la consigne, les couleurs et les boutons restent à l'écran. */
+.cadre { position: relative; width: min(100%, 520px, max(220px, calc(100vh - 440px))); width: min(100%, 520px, max(220px, calc(100dvh - 440px))); aspect-ratio: 1; }
+svg { width: 100%; height: 100%; display: block; border-radius: 16px; border: 2px solid var(--ligne); background: #FFFFFF; touch-action: none; -webkit-user-select: none; user-select: none; }
+.cadre.moi svg { border-color: var(--vert); }
+.chrono { position: absolute; top: 8px; right: 10px; background: var(--encre); color: #FFFFFF; font-weight: 700; padding: 2px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.couleurs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: calc(6 * 34px + 5 * 8px); margin: 0 auto; }
+.couleurs button { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px var(--ligne); padding: 0; }
+.couleurs button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--encre); }
+.boutons { display: flex; gap: 8px; width: 100%; }
+.boutons button { flex: 1 1 0; }
+button { font: inherit; font-size: 16px; font-weight: 700; line-height: 1.2; border-radius: 14px; padding: 10px 12px; border: 2px solid var(--rouge); cursor: pointer; }
+button.plein { background: var(--rouge); color: #FFFFFF; }
+button.contour { background: transparent; color: var(--rouge); }
+button:disabled { opacity: 0.35; }
+.secret { width: 100%; background: #FBF0DA; border-radius: 16px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.secret button { padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+.petit { font-size: 14px; color: var(--doux); }
+.mot { font-size: 19px; font-weight: 700; }
+.erreur { justify-content: center; text-align: center; gap: 12px; padding: 24px; }
+.erreur .titre { font-size: 20px; text-transform: none; letter-spacing: 0; color: var(--encre); }
+footer { padding: 10px 4px 12px; text-align: center; font-size: 12px; color: var(--doux); }

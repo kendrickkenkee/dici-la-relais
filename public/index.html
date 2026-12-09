@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FFF7F0">
+  <title>Dessiner ensemble · D’ici là</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="page.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="marque">D’ici là</p>
+    <p id="presence" class="presence" role="status" aria-live="polite">Connexion…</p>
+  </header>
+
+  <main id="feuille" hidden>
+    <section class="activite">
+      <p id="titre" class="titre"></p>
+      <p id="consigne" class="consigne"></p>
+      <p id="note" class="note"></p>
+    </section>
+
+    <section id="secret" class="secret" hidden>
+      <p><span class="petit">Ton mot secret, à dessiner sans le dire : </span><span id="mot" class="mot"></span></p>
+      <button id="cacher" type="button" class="contour">Cacher le mot</button>
+    </section>
+
+    <p id="tour" class="tour" role="status" aria-live="polite"></p>
+
+    <div id="cadre" class="cadre">
+      <svg id="toile" viewBox="0 0 300 300" role="img" aria-label="La feuille de dessin partagée">
+        <rect x="0" y="0" width="300" height="300" fill="#FFFFFF"></rect>
+        <path id="fond" fill="none" stroke="#D9CBBE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path id="modele" fill="none" stroke="#C8372D" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.7"></path>
+        <g id="traits"></g>
+        <path id="trace-autre" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path id="trace-moi" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <p id="chrono" class="chrono" hidden></p>
+    </div>
+
+    <div id="couleurs" class="couleurs" role="group" aria-label="Ma couleur"></div>
+
+    <div class="boutons">
+      <button id="effacer" type="button" class="contour">Effacer mon dernier trait</button>
+      <button id="passer" type="button" class="plein">J’ai fini, à toi !</button>
+    </div>
+
+  </main>
+
+  <main id="erreur" class="erreur" hidden>
+    <p class="titre">Ce lien n’est pas complet.</p>
+    <p>Demande à la personne qui te l’a envoyé de te le renvoyer, puis touche le nouveau lien.</p>
+  </main>
+
+  <footer>
+    <p>Vos traits sont chiffrés : seuls vos deux téléphones peuvent les voir. Rien n’est enregistré, aucun nom n’est demandé.</p>
+  </footer>
+</body>
+</html>

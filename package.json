@@ -1,0 +1,10 @@
+{
+  "name": "dici-la-relais",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Relais de la feuille de dessin partagée de D’ici là : fait suivre des messages chiffrés, ne garde rien.",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node serveur.mjs" },
+  "dependencies": { "ws": "^8.23.0" }
+}
