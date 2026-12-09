@@ -87,5 +87,7 @@ const menage = setInterval(() => {
   }
 }, 25000);
 
-http.listen(PORT, () => console.log(`Relais D’ici là en service sur le port ${PORT}`));
+// Chez certains hébergeurs (alwaysdata), le programme doit écouter l'adresse qu'ils donnent dans IP.
+const ADRESSE = process.env.IP || undefined;
+http.listen(PORT, ADRESSE, () => console.log(`Relais D’ici là en service sur le port ${PORT}`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { clearInterval(menage); for (const p of salons.values()) for (const ws of p) ws.close(1001); http.close(() => process.exit(0)); setTimeout(() => process.exit(0), 2000).unref(); });
